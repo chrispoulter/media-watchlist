@@ -9,4 +9,13 @@ public class TmdbSettings
     public Uri ImageUrl { get; set; } = new("https://image.tmdb.org/t/p/w300/");
 
     public string ApiReadToken { get; set; } = null!;
+
+    public TmdbRateLimitSettings RateLimit { get; set; } = new();
+}
+
+public class TmdbRateLimitSettings
+{
+    public int PermitLimit { get; set; } = 10;
+
+    public TimeSpan Window { get; set; } = TimeSpan.FromSeconds(1);
 }

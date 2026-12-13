@@ -33,6 +33,7 @@ public static class MediaProviderExtensions
                             new AuthenticationHeaderValue("Bearer", settings.ApiReadToken);
                     }
                 );
+                builder.Services.AddSingleton<TmdbRateLimiter>();
                 builder.Services.AddSingleton<IMediaProvider, TmdbMediaProvider>();
                 break;
 

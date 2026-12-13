@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Net;
 using System.Text.Json;
 using MediaWatchlist.Data.WatchlistItems;
 using Microsoft.Extensions.Options;
@@ -8,6 +9,7 @@ namespace MediaWatchlist.Server.Common.MediaProviders.Providers.Tmdb;
 public class TmdbMediaProvider(
     IHttpClientFactory httpClientFactory,
     IOptions<TmdbSettings> settings,
+    TmdbRateLimiter rateLimiter,
     ILogger<TmdbMediaProvider> logger
 ) : IMediaProvider
 {
@@ -27,6 +29,17 @@ public class TmdbMediaProvider(
         CancellationToken cancellationToken = default
     )
     {
+        if (!rateLimiter.TryAcquire())
+        {
+            logger.LogWarning("Skipped TMDB search for {Query} as the rate limit was hit", query);
+
+            throw new HttpRequestException(
+                "TMDB rate limit exceeded.",
+                null,
+                HttpStatusCode.TooManyRequests
+            );
+        }
+
         var httpClient = httpClientFactory.CreateClient(HttpClientName);
 
         using var response = await httpClient.GetAsync(
@@ -54,10 +67,10 @@ public class TmdbMediaProvider(
         return
         [
             .. (data?.Results ?? [])
-                .Where(item => item.MediaType is "movie" or "tv")
+                .Where(item => item.MediaType is TmdbMediaType.Movie or TmdbMediaType.TvShow)
                 .Select(item => new ProviderMedia(
                     item.Id.ToString(CultureInfo.InvariantCulture),
-                    item.MediaType == "movie" ? MediaType.Movie : MediaType.TvShow,
+                    item.MediaType == TmdbMediaType.Movie ? MediaType.Movie : MediaType.TvShow,
                     (item.Title ?? item.Name)!,
                     string.IsNullOrEmpty(item.PosterPath)
                         ? null
@@ -91,4 +104,10 @@ public class TmdbMediaProvider(
         string? ReleaseDate,
         string? FirstAirDate
     );
+
+    private static class TmdbMediaType
+    {
+        public const string Movie = "movie";
+        public const string TvShow = "tv";
+    }
 }
