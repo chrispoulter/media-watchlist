@@ -34,8 +34,7 @@ builder.AddMediaProvider();
 builder
     .AddRateLimiting()
     .AddRateLimitPolicy(RateLimitPolicies.Default, context => context.UserOrIpAddress())
-    .AddRateLimitPolicy(RateLimitPolicies.Auth, context => context.UserOrIpAddress())
-    .AddRateLimitPolicy(RateLimitPolicies.Search, context => context.UserOrIpAddress());
+    .AddRateLimitPolicy(RateLimitPolicies.Auth, context => context.UserOrIpAddress());
 
 builder.AddOpenApi(serviceVersion);
 

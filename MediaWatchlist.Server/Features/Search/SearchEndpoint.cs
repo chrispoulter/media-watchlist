@@ -14,7 +14,6 @@ public class SearchEndpoint : IEndpoint
     {
         app.MapGet("/search", HandleAsync)
             .RequireAuthorization()
-            .RequireRateLimiting(RateLimitPolicies.Search)
             .AddValidationFilter<SearchRequest>()
             .Produces<IEnumerable<SearchResultResponse>>()
             .WithTags(Tags.Search)
