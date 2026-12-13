@@ -39,7 +39,7 @@ public class SearchEndpoint : IEndpoint
             $"search:{mediaProvider.Source}:{query}",
             async token => await mediaProvider.SearchAsync(query, token),
             policyName: CachePolicies.Search,
-            cancellationToken: cancellationToken
+            cancellationToken: CancellationToken.None
         );
 
         var providerIds = results
