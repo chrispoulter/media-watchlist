@@ -1,6 +1,6 @@
 # TODO
 
--
+- ai integration?
 
 ## Bugfixes
 
