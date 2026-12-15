@@ -1,6 +1,6 @@
 # TODO
 
-- ai integration?
+-
 
 ## Bugfixes
 
@@ -8,4 +8,4 @@
 
 ## Future
 
--
+- AI integration
