@@ -2,7 +2,7 @@ using MediaWatchlist.Data;
 using MediaWatchlist.Server.Common.Authentication;
 using MediaWatchlist.Server.Common.Caching;
 using MediaWatchlist.Server.Common.Infrastructure;
-using MediaWatchlist.Server.Common.MediaProviders.Providers;
+using MediaWatchlist.Server.Common.MediaProviders;
 using MediaWatchlist.Server.Common.Validation;
 using Microsoft.EntityFrameworkCore;
 

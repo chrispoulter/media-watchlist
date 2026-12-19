@@ -115,7 +115,7 @@ Search goes through the server to a media provider, and results are cached for a
 
 TMDB is the only provider today, but it sits behind `IMediaProvider` (`MediaWatchlist.Server/Common/MediaProviders`), and `MediaProvider:Provider` chooses which one is used. Each title is saved with a provider ID made of the provider's `Source` and its own ID for the title, such as `tmdb:603`. To add a provider:
 
-1. Implement `IMediaProvider` in a folder under `Providers`, with a `Source` that never changes once items are saved.
+1. Implement `IMediaProvider` in its own folder under `MediaProviders`, with a `Source` that never changes once items are saved.
 2. Register it in `MediaProviderExtensions.AddMediaProvider` under a new `MediaProvider:Provider` name, with its settings in `MediaProvider:<Name>`.
 
 Watchlist items keep their provider ID, so switching providers doesn't affect items already saved.

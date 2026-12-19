@@ -1,4 +1,4 @@
-namespace MediaWatchlist.Server.Common.MediaProviders.Providers.Tmdb;
+namespace MediaWatchlist.Server.Common.MediaProviders.Tmdb;
 
 public class TmdbSettings
 {
