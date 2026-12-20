@@ -10,7 +10,9 @@ public class WatchlistItem
 
     public User User { get; set; } = null!;
 
-    public string ProviderId { get; set; } = null!;
+    public string Source { get; set; } = null!;
+
+    public string ExternalId { get; set; } = null!;
 
     public MediaType MediaType { get; set; }
 

@@ -41,30 +41,27 @@ public class SearchEndpoint : IEndpoint
             cancellationToken: CancellationToken.None
         );
 
-        var providerIds = results
-            .Select(m => $"{mediaProvider.Source}:{m.ExternalId}")
-            .Distinct()
-            .ToList();
+        var externalIds = results.Select(m => m.ExternalId).Distinct().ToList();
 
         var watchlistItemIds = await dbContext
             .WatchlistItems.AsNoTracking()
-            .Where(w => w.UserId == currentUser.Id && providerIds.Contains(w.ProviderId))
-            .ToDictionaryAsync(w => (w.ProviderId, w.MediaType), w => w.Id, cancellationToken);
+            .Where(w =>
+                w.UserId == currentUser.Id
+                && w.Source == mediaProvider.Source
+                && externalIds.Contains(w.ExternalId)
+            )
+            .ToDictionaryAsync(w => (w.ExternalId, w.MediaType), w => w.Id, cancellationToken);
 
         return Results.Ok(
             results.Select(m => new SearchResultResponse(
-                $"{mediaProvider.Source}:{m.ExternalId}",
+                mediaProvider.Source,
+                m.ExternalId,
                 m.MediaType,
                 m.Title,
                 m.PosterUrl,
                 m.Overview,
                 m.ReleaseDate,
-                watchlistItemIds.TryGetValue(
-                    ($"{mediaProvider.Source}:{m.ExternalId}", m.MediaType),
-                    out var id
-                )
-                    ? id
-                    : null
+                watchlistItemIds.TryGetValue((m.ExternalId, m.MediaType), out var id) ? id : null
             ))
         );
     }

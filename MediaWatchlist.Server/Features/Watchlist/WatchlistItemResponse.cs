@@ -4,7 +4,8 @@ namespace MediaWatchlist.Server.Features.Watchlist;
 
 public record WatchlistItemResponse(
     int Id,
-    string ProviderId,
+    string Source,
+    string ExternalId,
     MediaType MediaType,
     string Title,
     string? PosterUrl,

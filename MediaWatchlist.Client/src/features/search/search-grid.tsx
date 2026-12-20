@@ -10,7 +10,7 @@ export function SearchGrid({ results }: SearchGridProps) {
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-4">
             {results.map((result) => (
                 <SearchCard
-                    key={`${result.mediaType}-${result.providerId}`}
+                    key={`${result.source}-${result.mediaType}-${result.externalId}`}
                     result={result}
                 />
             ))}
