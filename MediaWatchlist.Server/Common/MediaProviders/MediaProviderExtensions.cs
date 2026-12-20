@@ -1,6 +1,5 @@
 using System.Net.Http.Headers;
-using MediaWatchlist.Server.Common.MediaProviders.Providers;
-using MediaWatchlist.Server.Common.MediaProviders.Providers.Tmdb;
+using MediaWatchlist.Server.Common.MediaProviders.Tmdb;
 using Microsoft.Extensions.Options;
 
 namespace MediaWatchlist.Server.Common.MediaProviders;
@@ -20,8 +19,7 @@ public static class MediaProviderExtensions
                 builder
                     .Services.AddOptions<TmdbSettings>()
                     .Bind(builder.Configuration.GetSection(TmdbSettings.SectionName));
-                builder.Services.AddHttpClient(
-                    TmdbMediaProvider.HttpClientName,
+                builder.Services.AddHttpClient<IMediaProvider, TmdbMediaProvider>(
                     (serviceProvider, httpClient) =>
                     {
                         var settings = serviceProvider
@@ -34,7 +32,6 @@ public static class MediaProviderExtensions
                     }
                 );
                 builder.Services.AddSingleton<TmdbRateLimiter>();
-                builder.Services.AddSingleton<IMediaProvider, TmdbMediaProvider>();
                 break;
 
             default:

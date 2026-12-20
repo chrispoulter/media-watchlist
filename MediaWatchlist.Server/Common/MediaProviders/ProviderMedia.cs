@@ -1,6 +1,6 @@
 using MediaWatchlist.Data.WatchlistItems;
 
-namespace MediaWatchlist.Server.Common.MediaProviders.Providers;
+namespace MediaWatchlist.Server.Common.MediaProviders;
 
 public record ProviderMedia(
     string ExternalId,

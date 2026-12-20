@@ -4,17 +4,15 @@ using System.Text.Json;
 using MediaWatchlist.Data.WatchlistItems;
 using Microsoft.Extensions.Options;
 
-namespace MediaWatchlist.Server.Common.MediaProviders.Providers.Tmdb;
+namespace MediaWatchlist.Server.Common.MediaProviders.Tmdb;
 
 public class TmdbMediaProvider(
-    IHttpClientFactory httpClientFactory,
+    HttpClient httpClient,
     IOptions<TmdbSettings> settings,
     TmdbRateLimiter rateLimiter,
     ILogger<TmdbMediaProvider> logger
 ) : IMediaProvider
 {
-    public const string HttpClientName = "Tmdb";
-
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
     {
         PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower,
@@ -39,8 +37,6 @@ public class TmdbMediaProvider(
                 HttpStatusCode.TooManyRequests
             );
         }
-
-        var httpClient = httpClientFactory.CreateClient(HttpClientName);
 
         using var response = await httpClient.GetAsync(
             $"search/multi?query={Uri.EscapeDataString(query)}",

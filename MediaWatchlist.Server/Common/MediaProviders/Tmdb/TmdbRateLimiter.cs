@@ -1,7 +1,7 @@
 using System.Threading.RateLimiting;
 using Microsoft.Extensions.Options;
 
-namespace MediaWatchlist.Server.Common.MediaProviders.Providers.Tmdb;
+namespace MediaWatchlist.Server.Common.MediaProviders.Tmdb;
 
 public sealed class TmdbRateLimiter : IDisposable
 {
