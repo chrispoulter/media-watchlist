@@ -8,7 +8,8 @@ import type { MediaType } from '@/lib/media-type';
 
 export interface WatchlistItem {
     id: number;
-    providerId: string;
+    source: string;
+    externalId: string;
     mediaType: MediaType;
     title: string;
     posterUrl?: string;
@@ -18,7 +19,8 @@ export interface WatchlistItem {
 }
 
 export interface AddToWatchlistRequest {
-    providerId: string;
+    source: string;
+    externalId: string;
     mediaType: MediaType;
     title: string;
     posterUrl?: string;
@@ -54,7 +56,8 @@ export function useAddToWatchlist() {
                 { queryKey: searchKeys.all },
                 (old) =>
                     old?.map((r) =>
-                        r.providerId === variables.providerId &&
+                        r.source === variables.source &&
+                        r.externalId === variables.externalId &&
                         r.mediaType === variables.mediaType
                             ? { ...r, watchlistItemId: data.id }
                             : r

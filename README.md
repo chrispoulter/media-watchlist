@@ -113,12 +113,12 @@ Static files are served by `StaticFileExtensions`. Files under `/assets` have co
 
 Search goes through the server to a media provider, and results are cached for a few minutes so repeated searches don't call the provider again. Adding a title to the watchlist stores a copy of its details, so viewing the watchlist never calls the provider.
 
-TMDB is the only provider today, but it sits behind `IMediaProvider` (`MediaWatchlist.Server/Common/MediaProviders`), and `MediaProvider:Provider` chooses which one is used. Each title is saved with a provider ID made of the provider's `Source` and its own ID for the title, such as `tmdb:603`. To add a provider:
+TMDB is the only provider today, but it sits behind `IMediaProvider` (`MediaWatchlist.Server/Common/MediaProviders`), and `MediaProvider:Provider` chooses which one is used. Each title is saved with the provider's `Source`, such as `tmdb`, and the provider's own ID for it, such as `603`. To add a provider:
 
 1. Implement `IMediaProvider` in its own folder under `MediaProviders`, with a `Source` that never changes once items are saved.
 2. Register it in `MediaProviderExtensions.AddMediaProvider` under a new `MediaProvider:Provider` name, with its settings in `MediaProvider:<Name>`.
 
-Watchlist items keep their provider ID, so switching providers doesn't affect items already saved.
+Watchlist items keep their source and external ID, so switching providers doesn't affect items already saved.
 
 ## Development
 

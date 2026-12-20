@@ -16,7 +16,8 @@ function SearchCardComponent({ result }: SearchCardProps) {
     const handleAdd = () => {
         addToWatchlist(
             {
-                providerId: result.providerId,
+                source: result.source,
+                externalId: result.externalId,
                 mediaType: result.mediaType,
                 title: result.title,
                 posterUrl: result.posterUrl,

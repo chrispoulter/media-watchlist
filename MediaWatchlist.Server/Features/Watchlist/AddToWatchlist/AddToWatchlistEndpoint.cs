@@ -50,7 +50,8 @@ public class AddToWatchlistEndpoint : IEndpoint
         var item = new WatchlistItem
         {
             UserId = currentUser.Id,
-            ProviderId = request.ProviderId,
+            Source = request.Source,
+            ExternalId = request.ExternalId,
             MediaType = request.MediaType!.Value,
             Title = request.Title,
             PosterUrl = request.PosterUrl,
@@ -80,7 +81,8 @@ public class AddToWatchlistEndpoint : IEndpoint
             $"/api/watchlist/{item.Id}",
             new WatchlistItemResponse(
                 item.Id,
-                item.ProviderId,
+                item.Source,
+                item.ExternalId,
                 item.MediaType,
                 item.Title,
                 item.PosterUrl,

@@ -3,7 +3,8 @@ import { apiClient } from '@/lib/api-client';
 import type { MediaType } from '@/lib/media-type';
 
 export interface SearchResult {
-    providerId: string;
+    source: string;
+    externalId: string;
     mediaType: MediaType;
     title: string;
     posterUrl?: string;

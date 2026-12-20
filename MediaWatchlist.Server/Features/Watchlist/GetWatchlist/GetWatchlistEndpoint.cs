@@ -30,7 +30,8 @@ public class GetWatchlistEndpoint : IEndpoint
             .ThenBy(w => w.Id)
             .Select(w => new WatchlistItemResponse(
                 w.Id,
-                w.ProviderId,
+                w.Source,
+                w.ExternalId,
                 w.MediaType,
                 w.Title,
                 w.PosterUrl,
