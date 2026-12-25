@@ -24,7 +24,7 @@ A full-stack app for searching movies and TV shows on [TMDB](https://www.themovi
 ### Prerequisites
 
 - .NET SDK 11 (see `global.json`)
-- Node.js 26
+- Node.js 26 (see `.nvmrc`; run `nvm use` from the repository root on macOS or Linux if using nvm)
 - Docker, which Aspire uses to run PostgreSQL and Mailpit
 - A [TMDB](https://www.themoviedb.org/) API read access token (see [TMDB](#tmdb))
 
